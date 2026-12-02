@@ -1,0 +1,10 @@
+_schema: https://static.datakortet.no/schema/dkbuild.schema.yaml
+
+package:
+  name: yredis
+  description: typescript port of dkredis
+  version: 0.1.0
+  created: 2026
+
+build:
+  venv: yredis
