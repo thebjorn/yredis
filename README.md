@@ -1,5 +1,12 @@
 # yredis
 
+[![CI](https://github.com/thebjorn/yredis/actions/workflows/ci.yml/badge.svg)](https://github.com/thebjorn/yredis/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-github%20pages-blue)](https://thebjorn.github.io/yredis/)
+[![codecov](https://codecov.io/gh/thebjorn/yredis/branch/master/graph/badge.svg)](https://codecov.io/gh/thebjorn/yredis)
+[![npm version](https://img.shields.io/npm/v/yredis)](https://www.npmjs.com/package/yredis)
+[![Socket Badge](https://badge.socket.dev/npm/package/yredis)](https://badge.socket.dev/npm/package/yredis)
+[![downloads](https://img.shields.io/npm/dt/yredis)](https://www.npmjs.com/package/yredis)
+
 TypeScript interface to Redis (port of Python [`dkredis`](https://github.com/datakortet/dkredis)), built on [`node-redis`](https://github.com/redis/node-redis) and [`redis-om`](https://github.com/redis/redis-om-node).
 
 Provides convenience helpers for storing JSON values, working with Redis hashes, performing optimistic-locking atomic updates, managing distributed locks (key-compatible with Python `dkredis`), caching function results, and wiring `redis-om` repositories.
