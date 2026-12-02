@@ -13,7 +13,7 @@
 Use `fetch_lock` when an expensive cache entry expires so only one worker refreshes it while concurrent callers wait for the refreshed cache entry:
 
 ```ts
-import { cache, fetch_lock, sleep } from 'yredis'
+import { cache, fetch_lock, sleep } from '@norsktest/yredis'
 
 export async function get_weather() {
     const cached_val = await cache.get_value('weather', null)
@@ -38,7 +38,7 @@ export async function get_weather() {
 Both `fetch_lock` and `mutex` also expose explicit disposable handles (`acquire_fetch_lock`, `acquire_mutex`) supporting `await using`:
 
 ```ts
-import { acquire_fetch_lock } from 'yredis'
+import { acquire_fetch_lock } from '@norsktest/yredis'
 
 await using lock = await acquire_fetch_lock('weatherapi', { timeout: 10 })
 if (lock.should_fetch) {
@@ -51,7 +51,7 @@ if (lock.should_fetch) {
 Locks one or more resources atomically with `MSETNX` for a cooldown window:
 
 ```ts
-import { rate_limiting_lock } from 'yredis'
+import { rate_limiting_lock } from '@norsktest/yredis'
 
 if (await rate_limiting_lock(['smtp.example.com'], 15)) {
     await send_email()
@@ -63,7 +63,7 @@ if (await rate_limiting_lock(['smtp.example.com'], 15)) {
 Polls until exclusive access is granted or `timeout` seconds elapse (throwing `Timeout`):
 
 ```ts
-import { mutex, Timeout } from 'yredis'
+import { mutex, Timeout } from '@norsktest/yredis'
 
 try {
     await mutex(

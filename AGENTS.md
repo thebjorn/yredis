@@ -4,7 +4,7 @@ This file provides guidance for coding agents working in this repository.
 
 ## Package Overview
 
-`yredis` is a TypeScript port of Python's `dkredis` (`/srv/lib/core/dkredis`), built on `node-redis` (`redis`) and `redis-om` (`redis-om-node`). It provides convenience helpers for JSON value storage, Redis hashes, optimistic-locking atomic updates, distributed locking primitives, a Redis-backed object cache, and `redis-om` schema/repository wiring.
+`@norsktest/yredis` (`yredis`) is a TypeScript port of Python's `dkredis` (`/srv/lib/core/dkredis`), built on `node-redis` (`redis`) and `redis-om` (`redis-om-node`). It provides convenience helpers for JSON value storage, Redis hashes, optimistic-locking atomic updates, distributed locking primitives, a Redis-backed object cache, and `redis-om` schema/repository wiring.
 
 ## Scope
 

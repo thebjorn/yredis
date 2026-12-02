@@ -1,5 +1,5 @@
 # Publishes to npm using Trusted Publishing (OIDC) when a GitHub Release is published.
-# Configure the trusted publisher at: https://www.npmjs.com/package/yredis/access
+# Configure the trusted publisher at: https://www.npmjs.com/package/@norsktest/yredis/access
 
 name: Publish to npm
 

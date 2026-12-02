@@ -9,7 +9,7 @@
         "src/utils.ts"
     ],
     "out": "docs",
-    "name": "yredis",
+    "name": "@norsktest/yredis",
     "readme": "README.md",
     "projectDocuments": [
         "docs-src/getting-started.md",

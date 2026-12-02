@@ -5,7 +5,7 @@
 ## Using `create_repository`
 
 ```ts
-import { connect, create_repository, EntityId, Schema } from 'yredis'
+import { connect, create_repository, EntityId, Schema } from '@norsktest/yredis'
 
 const user_schema = new Schema(
     'user',
@@ -36,7 +36,7 @@ await cn.quit()
 If you prefer working directly with a `redis-om` `Client` (`OmClient`), `connect_om()` applies the same `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` defaults as `connect()`:
 
 ```ts
-import { connect_om } from 'yredis'
+import { connect_om } from '@norsktest/yredis'
 
 const om_client = await connect_om()
 const users = om_client.fetchRepository(user_schema)

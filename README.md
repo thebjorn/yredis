@@ -3,9 +3,9 @@
 [![CI](https://github.com/thebjorn/yredis/actions/workflows/ci.yml/badge.svg)](https://github.com/thebjorn/yredis/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-github%20pages-blue)](https://thebjorn.github.io/yredis/)
 [![codecov](https://codecov.io/gh/thebjorn/yredis/branch/master/graph/badge.svg)](https://codecov.io/gh/thebjorn/yredis)
-[![npm version](https://img.shields.io/npm/v/yredis)](https://www.npmjs.com/package/yredis)
-[![Socket Badge](https://badge.socket.dev/npm/package/yredis)](https://badge.socket.dev/npm/package/yredis)
-[![downloads](https://img.shields.io/npm/dt/yredis)](https://www.npmjs.com/package/yredis)
+[![npm version](https://img.shields.io/npm/v/%40norsktest%2Fyredis)](https://www.npmjs.com/package/@norsktest/yredis)
+[![Socket Badge](https://badge.socket.dev/npm/package/@norsktest/yredis)](https://badge.socket.dev/npm/package/@norsktest/yredis)
+[![downloads](https://img.shields.io/npm/dt/%40norsktest%2Fyredis)](https://www.npmjs.com/package/@norsktest/yredis)
 
 TypeScript interface to Redis (port of Python [`dkredis`](https://github.com/datakortet/dkredis)), built on [`node-redis`](https://github.com/redis/node-redis) and [`redis-om`](https://github.com/redis/redis-om-node).
 
@@ -14,7 +14,7 @@ Provides convenience helpers for storing JSON values, working with Redis hashes,
 ## Installation
 
 ```bash
-pnpm add yredis
+pnpm add @norsktest/yredis
 ```
 
 ## Usage
@@ -22,7 +22,7 @@ pnpm add yredis
 ### Connecting
 
 ```ts
-import { connect } from 'yredis'
+import { connect } from '@norsktest/yredis'
 
 const cn = await connect()
 await cn.set('foo', 'bar')
@@ -38,7 +38,7 @@ All module-level helpers accept an optional `cn` connection argument. When `cn` 
 ### Storing JSON values
 
 ```ts
-import { get_val, pop_val, set_val } from 'yredis'
+import { get_val, pop_val, set_val } from '@norsktest/yredis'
 
 await set_val('mykey', { answer: 42 }, 300) // expires in 5 minutes
 await get_val<{ answer: number }>('mykey')  // { answer: 42 }
@@ -48,7 +48,7 @@ await pop_val<{ answer: number }>('mykey')  // { answer: 42 }, then deletes key
 ### Dict / hash operations
 
 ```ts
-import { get_dict, set_dict } from 'yredis'
+import { get_dict, set_dict } from '@norsktest/yredis'
 
 await set_dict('user:1', { name: 'Alice', role: 'admin' }, 600)
 await get_dict('user:1') // { name: 'Alice', role: 'admin' }
@@ -59,7 +59,7 @@ await get_dict('user:1') // { name: 'Alice', role: 'admin' }
 `update()` uses `WATCH`/`MULTI`/`EXEC` optimistic locking and retries automatically on `WatchError`:
 
 ```ts
-import { connect, remove_if, setmax, setmin, update } from 'yredis'
+import { connect, remove_if, setmax, setmin, update } from '@norsktest/yredis'
 
 const cn = await connect()
 await cn.set('counter', '40')
@@ -79,7 +79,7 @@ Lock keys use the same prefixes as Python `dkredis` (`dkredis:fetchlock:`, `dkre
 **`fetch_lock`** — prevents thundering-herd on cache misses. Only one caller receives `true` and fetches fresh data; others receive `false` and should wait on stale cache:
 
 ```ts
-import { cache, fetch_lock, sleep } from 'yredis'
+import { cache, fetch_lock, sleep } from '@norsktest/yredis'
 
 const data = await fetch_lock(
     'weatherapi',
@@ -99,7 +99,7 @@ const data = await fetch_lock(
 `acquire_fetch_lock` is also available for `await using` (`Symbol.asyncDispose`):
 
 ```ts
-import { acquire_fetch_lock } from 'yredis'
+import { acquire_fetch_lock } from '@norsktest/yredis'
 
 await using lock = await acquire_fetch_lock('weatherapi', { timeout: 10 })
 if (lock.should_fetch) {
@@ -110,7 +110,7 @@ if (lock.should_fetch) {
 **`rate_limiting_lock`** — sets multiple keys atomically with `MSETNX` to enforce a per-resource cooldown:
 
 ```ts
-import { rate_limiting_lock } from 'yredis'
+import { rate_limiting_lock } from '@norsktest/yredis'
 
 if (await rate_limiting_lock(['smtp.example.com'], 15)) {
     await send_email()
@@ -120,7 +120,7 @@ if (await rate_limiting_lock(['smtp.example.com'], 15)) {
 **`mutex`** — polling mutex using `SETNX` / `GETSET` with expiry-based recovery:
 
 ```ts
-import { mutex } from 'yredis'
+import { mutex } from '@norsktest/yredis'
 
 await mutex('mylock', async () => {
     // mutual exclusion zone
@@ -130,7 +130,7 @@ await mutex('mylock', async () => {
 ### Multi-hash field lookup
 
 ```ts
-import { mhkeyget } from 'yredis'
+import { mhkeyget } from '@norsktest/yredis'
 
 await mhkeyget('lock.*', 'x')
 // { 'lock.a': '1', 'lock.b': '2', 'lock.c': '3' }
@@ -139,7 +139,7 @@ await mhkeyget('lock.*', 'x')
 ### Object cache and `cached()` wrapper
 
 ```ts
-import { cache, cached, DoesNotExist } from 'yredis'
+import { cache, cached, DoesNotExist } from '@norsktest/yredis'
 
 try {
     const val = await cache.get('expensive:key')
@@ -163,7 +163,7 @@ const get_user_privileges = cached(
 `yredis` wires `connect()` directly to `redis-om` (`Schema`, `Repository`, `OmClient`):
 
 ```ts
-import { connect, create_repository, EntityId, Schema } from 'yredis'
+import { connect, create_repository, EntityId, Schema } from '@norsktest/yredis'
 
 const person_schema = new Schema(
     'person',

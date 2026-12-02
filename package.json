@@ -1,5 +1,5 @@
 {
-    "name": "yredis",
+    "name": "@norsktest/yredis",
     "version": "0.1.1",
     "description": "TypeScript interface to Redis (port of dkredis) built on node-redis and redis-om",
     "type": "module",

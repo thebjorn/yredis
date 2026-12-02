@@ -5,7 +5,7 @@
 ## Installation
 
 ```bash
-pnpm add yredis
+pnpm add @norsktest/yredis
 ```
 
 ## Connection & Environment Variables
@@ -19,7 +19,7 @@ pnpm add yredis
 | `REDIS_PASSWORD`     | *(none)*    | Optional Redis password   |
 
 ```ts
-import { connect, get_val, set_val } from 'yredis'
+import { connect, get_val, set_val } from '@norsktest/yredis'
 
 const cn = await connect()
 await set_val('session:1', { user: 'alice', role: 'admin' }, 300, cn)
@@ -32,7 +32,7 @@ await cn.quit()
 Every helper accepts an optional `cn` argument. When `cn` is omitted, `with_connection()` opens a short-lived connection and closes it automatically in `finally`:
 
 ```ts
-import { get_val, set_val } from 'yredis'
+import { get_val, set_val } from '@norsktest/yredis'
 
 await set_val('greeting', 'hello', 60)
 const val = await get_val<string>('greeting')
