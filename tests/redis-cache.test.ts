@@ -2,9 +2,17 @@
  * Tests for RedisCache and the cached() function wrapper.
  */
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
-import { cache, cached, connect, DoesNotExist, sleep, type RedisClient } from '../src/index.js'
+import {
+    cache,
+    cached,
+    connect,
+    DoesNotExist,
+    RedisCache,
+    sleep,
+    type RedisClient,
+} from '../src/index.js'
 
 describe('redis-cache', () => {
     let cn: RedisClient
@@ -84,7 +92,12 @@ describe('redis-cache', () => {
         await cache.put(key, val, { to_int: () => 5 }, cn)
         expect(await cache.get(key, cn)).toEqual(val)
 
+        await cache.put(key, val, { days: 1 }, cn)
+        expect(await cache.get(key, cn)).toEqual(val)
+
         await expect(cache.put(key, val, 0, cn)).rejects.toThrow(RangeError)
+        await expect(cache.put(key, val, {}, cn)).rejects.toThrow(RangeError)
+        await expect(cache.put(key, val, Number.NaN, cn)).rejects.toThrow(RangeError)
         await cache.remove(key, cn)
     })
 
@@ -92,9 +105,52 @@ describe('redis-cache', () => {
         expect(await cache.ping(cn)).toBe('PONG')
     })
 
-    it('get_value returns default on cache miss', async () => {
+    it('get_value returns default on cache miss and rethrows unexpected errors', async () => {
         await cache.remove('yredis:test:missing', cn)
         expect(await cache.get_value('yredis:test:missing', 42, cn)).toBe(42)
         expect(await cache.get_value('yredis:test:missing', undefined, cn)).toBeNull()
+
+        const failing_cn = {
+            get: vi.fn(async () => {
+                throw new Error('redis read error')
+            }),
+        } as unknown as RedisClient
+        await expect(
+            cache.get_value('any_key', 42, failing_cn),
+        ).rejects.toThrow('redis read error')
     })
+
+    it(
+        'cached() supports default SHA-1 keys, bound RedisCache instances, and rethrows Redis errors',
+        async () => {
+            let named_calls = 0
+            function named_fn(x: number) {
+                named_calls += 1
+                return x * 10 + named_calls
+            }
+            const unique_arg = Date.now()
+            const wrapped_named = cached(named_fn, { timeout: 5, cn })
+            const first = await wrapped_named(unique_arg)
+            const second = await wrapped_named(unique_arg)
+            expect(first).toBe(second)
+            expect(named_calls).toBe(1)
+
+            const wrapped_anon = cached((x: number) => x + 1, { timeout: 5, cn })
+            expect(await wrapped_anon(unique_arg)).toBe(unique_arg + 1)
+
+            const bound_cache = new RedisCache(cn)
+            expect(await bound_cache.ping()).toBe('PONG')
+            await bound_cache.put('yredis:test:bound', { ok: true }, 5)
+            expect(await bound_cache.get('yredis:test:bound')).toEqual({ ok: true })
+            await bound_cache.remove('yredis:test:bound')
+
+            const failing_cn = {
+                get: vi.fn(async () => {
+                    throw new Error('cache backend down')
+                }),
+            } as unknown as RedisClient
+            const failing_cached = cached(() => 'never', { cache_key: 'fail_key', cn: failing_cn })
+            await expect(failing_cached()).rejects.toThrow('cache backend down')
+        },
+    )
 })

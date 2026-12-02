@@ -74,6 +74,21 @@ describe('fetch_lock (unit)', () => {
             fetch_lock('Invalid Apiname', () => undefined, { cn: redis_mock }),
         ).rejects.toThrow('`apiname` must be a valid lower-case identifier, got Invalid Apiname')
     })
+
+    it('acquire_fetch_lock release() is a no-op when not acquired or called twice', async () => {
+        const unacquired_mock = create_redis_mock(null)
+        const unacquired = await acquire_fetch_lock('weatherapi', { cn: unacquired_mock })
+        expect(unacquired.should_fetch).toBe(false)
+        await unacquired.release()
+        expect(unacquired_mock.eval).not.toHaveBeenCalled()
+
+        const acquired_mock = create_redis_mock('OK')
+        const acquired = await acquire_fetch_lock('weatherapi', { cn: acquired_mock })
+        expect(acquired.should_fetch).toBe(true)
+        await acquired.release()
+        await acquired.release()
+        expect(acquired_mock.eval).toHaveBeenCalledTimes(1)
+    })
 })
 
 describe('fetch_lock (integration)', () => {
