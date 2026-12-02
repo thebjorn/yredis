@@ -1,0 +1,81 @@
+{
+    "name": "yredis",
+    "version": "0.1.0",
+    "description": "TypeScript interface to Redis (port of dkredis) built on node-redis and redis-om",
+    "type": "module",
+    "author": "thebjorn",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thebjorn/yredis.git"
+    },
+    "bugs": "https://github.com/thebjorn/yredis/issues",
+    "homepage": "https://thebjorn.github.io/yredis/",
+    "keywords": [
+        "redis",
+        "node-redis",
+        "redis-om",
+        "distributed-lock",
+        "mutex",
+        "rate-limit",
+        "cache",
+        "dkredis",
+        "typescript"
+    ],
+    "packageManager": "pnpm@10.11.0",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./utils": {
+            "types": "./dist/utils.d.ts",
+            "import": "./dist/utils.js"
+        },
+        "./locks": {
+            "types": "./dist/locks.d.ts",
+            "import": "./dist/locks.js"
+        },
+        "./redis-cache": {
+            "types": "./dist/redis-cache.d.ts",
+            "import": "./dist/redis-cache.js"
+        },
+        "./om": {
+            "types": "./dist/om.d.ts",
+            "import": "./dist/om.js"
+        }
+    },
+    "files": ["dist", "LICENSE", "README.md"],
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "scripts": {
+        "build": "tsc",
+        "prepublishOnly": "pnpm build",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "test:fast": "vitest run --exclude tests/yredis-slow.test.ts",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "docs:build": "typedoc",
+        "format": "rainbow-fmt format src tests vitest.config.ts",
+        "format:check": "rainbow-fmt check src tests vitest.config.ts"
+    },
+    "dependencies": {
+        "redis": "^4.7.1",
+        "redis-om": "^0.4.7"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@vitest/coverage-v8": "^3.2.4",
+        "typedoc": "^0.28.20",
+        "typescript": "^5.8.3",
+        "vitest": "^3.2.4"
+    }
+}

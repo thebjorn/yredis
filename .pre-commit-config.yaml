@@ -1,0 +1,5 @@
+repos:
+  - repo: https://gitlab.com/thebjorn/rainbow-fmt
+    rev: v0.6.0
+    hooks:
+      - id: rainbow-fmt

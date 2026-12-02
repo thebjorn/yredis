@@ -1,0 +1,35 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "entryPoints": [
+        "src/index.ts",
+        "src/yredis.ts",
+        "src/locks.ts",
+        "src/redis-cache.ts",
+        "src/om.ts",
+        "src/utils.ts"
+    ],
+    "out": "docs",
+    "name": "yredis",
+    "readme": "README.md",
+    "projectDocuments": [
+        "docs-src/getting-started.md",
+        "docs-src/locks.md",
+        "docs-src/redis-om.md"
+    ],
+    "includeVersion": true,
+    "excludePrivate": true,
+    "excludeInternal": true,
+    "excludeExternals": true,
+    "sort": ["source-order"],
+    "externalSymbolLinkMappings": {
+        "@redis/client": {
+            "WatchError": "https://github.com/redis/node-redis#transactions-multiexec"
+        },
+        "redis-om": {
+            "*": "https://github.com/redis/redis-om-node#readme"
+        }
+    },
+    "navigationLinks": {
+        "GitHub": "https://github.com/thebjorn/yredis"
+    }
+}
